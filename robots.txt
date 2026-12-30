@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /design-system/
 
-Sitemap: https://paris-aguilera.github.io/paris-aguilera/sitemap.xml
+Sitemap: https://paris-aguilera.github.io/sitemap.xml
