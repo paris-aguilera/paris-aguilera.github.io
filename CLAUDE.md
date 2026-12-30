@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal portfolio / online CV for Paris Aguilera Moreno (Senior QA Automation Engineer). Static site: plain HTML + CSS + one vanilla JS file, no build step, no npm dependencies, no tests. All visible content is in Spanish. Hosted on GitHub Pages from `main` of `paris-aguilera/paris-aguilera.github.io` (pushing to `main` publishes).
+Personal portfolio / online CV for Paris Aguilera Moreno (Senior QA Automation Engineer). Static site: plain HTML + CSS + one vanilla JS file, no build step, no npm dependencies, no tests. All visible content is in Spanish. Hosted on GitHub Pages (source: GitHub Actions) from `main` of `paris-aguilera/paris-aguilera.github.io`: `.github/workflows/pages.yml` uploads the repo root as the Pages artifact on every push to `main` (or manually via `workflow_dispatch`).
 
 - `index.html` — all content (hero, experience timeline, project cards, skills, about/education, contact). Hand-written HTML, not generated from data.
 - `styles.css` — all styling, built on the tokens from the design system (see below). Light tokens on `:root`; dark tokens duplicated under `@media (prefers-color-scheme: dark) :root:not([data-theme="light"])` and `:root[data-theme="dark"]` — keep those two blocks identical.
