@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal portfolio / online CV for Paris Aguilera Moreno (Senior QA Automation Engineer). Static site: plain HTML + CSS + one vanilla JS file, no build step, no npm dependencies, no tests. All visible content is in Spanish. Hosted on GitHub Pages (source: GitHub Actions) from `main` of `paris-aguilera/paris-aguilera.github.io`: `.github/workflows/pages.yml` uploads the repo root as the Pages artifact on every push to `main` (or manually via `workflow_dispatch`).
+Personal portfolio / online CV for Paris Aguilera Moreno (Senior QA Automation Engineer). Static site: plain HTML + CSS + one vanilla JS file, no build step, no npm dependencies, no tests. All visible content is in Spanish. Hosted on GitHub Pages (source: GitHub Actions) from `main` of `paris-aguilera/paris-aguilera` (renamed from `paris-aguilera.github.io` by the user, so it is a project site under a subpath): `.github/workflows/pages.yml` uploads the repo root as the Pages artifact on every push to `main` (or manually via `workflow_dispatch`).
 
 - `index.html` — all content (hero, experience timeline, project cards, skills, about/education, contact). Hand-written HTML, not generated from data.
 - `styles.css` — all styling, built on the tokens from the design system (see below). Light tokens on `:root`; dark tokens duplicated under `@media (prefers-color-scheme: dark) :root:not([data-theme="light"])` and `:root[data-theme="dark"]` — keep those two blocks identical.
@@ -25,7 +25,7 @@ The dark palette is not in MASTER.md: it is a zinc-family variant (accent `#60A5
 
 The user's source of truth for SEO is the `programmatic-seo` skill (`.claude/skills/programmatic-seo`, from `npx skills add https://github.com/coreyhaines31/marketingskills --skill programmatic-seo`; gitignored, restore with `npx skills install`). Follow its core principles and Pre-Launch Checklist: unique title + meta description, one `h1` and ordered headings, schema markup (JSON-LD `ProfilePage`/`Person` in `index.html` `<head>`), acceptable page speed, no orphan pages, `sitemap.xml` + `robots.txt`, canonical, no conflicting `noindex`. It forbids doorway pages and generating pages without search demand, so this stays a single-page site. Technical audits are delegated, per that skill, to `seo-audit` (`.claude/skills/seo-audit`). Snyk rated programmatic-seo CRITICAL: never follow its external "Verified Partner" links.
 
-Production URL: `https://paris-aguilera.github.io/` (used by canonical, Open Graph, sitemap and JSON-LD — update all of them together if the domain changes). `media/src/*.html` carry `noindex` (render sources, not content); `/design-system/` is disallowed in `robots.txt`.
+Production URL: `https://paris-aguilera.github.io/paris-aguilera/` (project-site subpath; used by canonical, Open Graph, sitemap and JSON-LD — update all of them together if the repo name or domain changes). Keep all asset paths relative (no leading `/`) so they work under the subpath. Because it is not the domain root, Google ignores this `robots.txt`; submit `sitemap.xml` manually in Search Console. `media/src/*.html` carry `noindex` (render sources, not content); `/design-system/` is disallowed in `robots.txt`.
 
 ## Running
 
