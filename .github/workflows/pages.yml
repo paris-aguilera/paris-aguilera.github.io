@@ -16,10 +16,8 @@ concurrency:
 
 jobs:
   deploy:
-    # Los servidores de GitHub no asignan máquina a esta cuenta: se despliega con el runner
-    # de un solo uso del PC del usuario (C:\Users\666\actions-runner, etiqueta "porta").
-    # Si GitHub vuelve a funcionar, se puede regresar a: runs-on: ubuntu-latest
-    runs-on: self-hosted
+    # Ubuntu incluye las herramientas que necesita upload-pages-artifact.
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
